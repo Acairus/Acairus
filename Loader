@@ -1,0 +1,25 @@
+local scripts = {
+    [11379739543] = "https://raw.githubusercontent.com/Acairus/TimeBomb/refs/heads/main/TimeBomb.lua",
+    [142823291] = "https://raw.githubusercontent.com/Acairus/TimeBomb/refs/heads/main/MM2.lua"
+}
+
+local url = scripts[game.PlaceId]
+
+if url then
+    local success, response = pcall(function()
+        return game:HttpGet(url)
+    end)
+
+    if success and response and #response > 0 then
+        local func, err = loadstring(response)
+        if func then
+            func()
+        else
+            warn("Load error:", err)
+        end
+    else
+        warn("Failed to fetch script")
+    end
+else
+    warn("This game is not supported")
+end
